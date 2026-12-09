@@ -199,3 +199,17 @@ checked on the emulator at the end of each stage.
 - `tsc --noEmit` and lint clean.
 - Run on Android emulator: each drill, wrong-answer explanation, stats after a few answers, Learn tables,
   theme light/dark, migration with seeded old keys.
+
+## Status (2026-12-09)
+
+Stages 1–4 done and checked on the Android emulator (light and dark). Not checked on iOS or a real phone.
+Calls made while building, beyond the decisions above:
+
+- Profile tab renamed **Settings** (no account any more); it holds Theme and Reset.
+- Reset is a flat list (per drill: reset streak / reset streak and best; plus "Clear stats"), not accordions.
+- Attempts also store a short prompt and the correct answer, so "Most missed" can show them.
+- "Most missed" groups by variant (der-word and ein-word separately); the heatmap merges variants.
+- Fonts: the dev build embeds them (expo-font plugin); `useFonts` only runs in Expo Go.
+- The native splash follows the phone's light/dark setting, not the app's theme; that can't be changed
+  without the SDK round.
+- Practice button reads **Check** (was "Answer") so it isn't confused with the sheet's "Answer: …".

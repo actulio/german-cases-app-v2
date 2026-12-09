@@ -55,7 +55,7 @@ const PracticeScreen = () => {
 const Practice = ({ drill }: { drill: DrillId }) => {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const stats = usePracticeStore((s) => s.progress[drill]);
   const increment = usePracticeStore.use.increment();
   const restart = usePracticeStore.use.restart();
@@ -125,7 +125,10 @@ const Practice = ({ drill }: { drill: DrillId }) => {
           accessibilityLabel="Back"
           className="p-2 mr-1"
         >
-          <ChevronLeft size={28} color={colors['--color-primary-300']} />
+          <ChevronLeft
+            size={28}
+            color={colors[isDark ? '--color-primary-300' : '--color-primary-500']}
+          />
         </Pressable>
         <View className="flex-1">
           <ProgressBar stats={stats} />

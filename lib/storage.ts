@@ -1,10 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Constants from 'expo-constants';
+import { isExpoGo } from './env';
 import { MMKV } from 'react-native-mmkv';
 import type { StateStorage } from 'zustand/middleware';
 
 // MMKV needs native code, so Expo Go falls back to AsyncStorage.
-const isExpoGo = Constants.appOwnership === 'expo';
+
 const mmkv = isExpoGo ? null : new MMKV();
 
 /** Key/value storage for Zustand `persist`. Values are already-serialized strings. */
