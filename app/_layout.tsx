@@ -1,10 +1,13 @@
-import { storageGet } from '@/lib/storage';
+import { useHydrated } from '@/hooks/useHydrated';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import usePracticeStore from '@/store/practice';
 import { useFonts } from 'expo-font';
 import { Slot, SplashScreen } from 'expo-router';
 import { useEffect } from 'react';
 import './global.css';
+
+// Keep the splash up until fonts and saved progress are ready (no flash of empty progress).
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
@@ -15,30 +18,14 @@ export default function RootLayout() {
     'Rubik-SemiBold': require('../assets/fonts/Rubik-SemiBold.ttf'),
     'Rubik-Light': require('../assets/fonts/Rubik-Light.ttf'),
   });
-
-  const setInitialValues = usePracticeStore.use.setInitialValues();
+  const hydrated = useHydrated([usePracticeStore]);
+  const ready = fontsLoaded && hydrated;
 
   useEffect(() => {
-    const fetchInitialValues = async () => {
-      const progress = {
-        definite: {
-          current: Number((await storageGet('definite.current')) || 0),
-          max: Number((await storageGet('definite.max')) || 0),
-        },
-        indefinite: {
-          current: Number((await storageGet('indefinite.current')) || 0),
-          max: Number((await storageGet('indefinite.max')) || 0),
-        },
-      };
-      setInitialValues(progress);
-    };
-    if (fontsLoaded) {
-      SplashScreen.hideAsync();
-      fetchInitialValues();
-    }
-  }, [fontsLoaded]);
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
 
-  if (!fontsLoaded) return null;
+  if (!ready) return null;
 
   return (
     <ThemeProvider>

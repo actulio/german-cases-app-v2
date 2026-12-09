@@ -40,8 +40,9 @@ const ArticleExercises = () => {
       return;
     }
 
-    if (isCorrect) incrementProgress(id);
-    else resetProgress(id);
+    // Definite + indefinite share one streak since progress was merged into "articles".
+    if (isCorrect) incrementProgress('articles');
+    else resetProgress('articles');
 
     setSelected('');
     shuffleData();

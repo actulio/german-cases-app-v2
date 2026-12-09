@@ -1,40 +1,21 @@
-import { STORAGE_KEYS } from '@/constants/storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 import { MMKV } from 'react-native-mmkv';
+import type { StateStorage } from 'zustand/middleware';
 
-export type StorageKeys = (typeof STORAGE_KEYS)[number];
-
+// MMKV needs native code, so Expo Go falls back to AsyncStorage.
 const isExpoGo = Constants.appOwnership === 'expo';
+const mmkv = isExpoGo ? null : new MMKV();
 
-export let storage: any;
-
-if (!isExpoGo) {
-  storage = new MMKV();
-}
-
-// Wrapper functions
-export const storageSet = async (key: StorageKeys, value: any) => {
-  if (isExpoGo) {
-    await AsyncStorage.setItem(key, JSON.stringify(value));
-  } else {
-    storage.set(key, JSON.stringify(value));
-  }
-};
-
-export const storageGet = async (key: StorageKeys): Promise<any | null> => {
-  if (isExpoGo) {
-    const result = await AsyncStorage.getItem(key);
-    return result ? JSON.parse(result) : null;
-  } else {
-    return storage.getString(key) || null;
-  }
-};
-
-export const storageRemove = async (key: StorageKeys) => {
-  if (isExpoGo) {
-    await AsyncStorage.removeItem(key);
-  } else {
-    storage.delete(key);
-  }
-};
+/** Key/value storage for Zustand `persist`. Values are already-serialized strings. */
+export const kvStorage: StateStorage = mmkv
+  ? {
+      getItem: (key) => mmkv.getString(key) ?? null,
+      setItem: (key, value) => mmkv.set(key, value),
+      removeItem: (key) => mmkv.delete(key),
+    }
+  : {
+      getItem: (key) => AsyncStorage.getItem(key),
+      setItem: (key, value) => AsyncStorage.setItem(key, value),
+      removeItem: (key) => AsyncStorage.removeItem(key),
+    };

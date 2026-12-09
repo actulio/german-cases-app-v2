@@ -1,80 +1,81 @@
-import { storageSet } from '@/lib/storage';
+import { DrillId } from '@/constants/drills/types';
+import { kvStorage } from '@/lib/storage';
 import { createSelectors } from '@/utils/createSelectors';
 import { produce } from 'immer';
 import { create } from 'zustand';
+import { createJSONStorage, persist, StateStorage } from 'zustand/middleware';
+import { emptyProgress, LEGACY_KEYS, legacyToProgress, Progress } from './progress-migration';
 
-interface ProgressScreenState {
-  definite: {
-    current: number;
-    max: number;
-  };
-  indefinite: {
-    current: number;
-    max: number;
-  };
+const STORE_NAME = 'practice';
+const STORE_VERSION = 1;
+
+interface PracticeState {
+  progress: Progress;
+  increment: (id: DrillId) => void;
+  restart: (id: DrillId) => void;
+  reset: (id: DrillId) => void;
 }
 
-interface AppState {
-  progress: ProgressScreenState;
-  increment: (option: keyof ProgressScreenState) => void;
-  restart: (option: keyof ProgressScreenState) => void;
-  setInitialValues: (values: ProgressScreenState) => void;
-  reset: (option: keyof ProgressScreenState) => void;
-}
+/** On the first launch after the update, builds the persisted state from the old per-article keys. */
+const progressStorage: StateStorage = {
+  getItem: async (name) => {
+    const stored = await kvStorage.getItem(name);
+    if (stored !== null || name !== STORE_NAME) return stored;
 
-const usePracticeStoreBase = create<AppState>()((set) => ({
-  progress: {
-    definite: {
-      current: 0,
-      max: 0,
+    const legacy: Record<string, string | null> = {};
+    for (const key of LEGACY_KEYS) legacy[key] = await kvStorage.getItem(key);
+
+    const progress = legacyToProgress((key) => legacy[key] ?? null);
+    if (!progress) return null;
+
+    for (const key of LEGACY_KEYS) await kvStorage.removeItem(key);
+    return JSON.stringify({ state: { progress }, version: STORE_VERSION });
+  },
+  setItem: (name, value) => kvStorage.setItem(name, value),
+  removeItem: (name) => kvStorage.removeItem(name),
+};
+
+const usePracticeStoreBase = create<PracticeState>()(
+  persist(
+    (set) => ({
+      progress: emptyProgress(),
+
+      increment: (id) =>
+        set(
+          produce((state: PracticeState) => {
+            const p = state.progress[id];
+            p.current += 1;
+            p.max = Math.max(p.max, p.current);
+          }),
+        ),
+
+      restart: (id) =>
+        set(
+          produce((state: PracticeState) => {
+            state.progress[id].current = 0;
+          }),
+        ),
+
+      reset: (id) =>
+        set(
+          produce((state: PracticeState) => {
+            state.progress[id] = { current: 0, max: 0 };
+          }),
+        ),
+    }),
+    {
+      name: STORE_NAME,
+      version: STORE_VERSION,
+      storage: createJSONStorage(() => progressStorage),
+      partialize: (state) => ({ progress: state.progress }),
+      // Drills added later get their defaults instead of `undefined`.
+      merge: (persisted, current) => ({
+        ...current,
+        progress: { ...current.progress, ...(persisted as Partial<PracticeState>)?.progress },
+      }),
     },
-    indefinite: {
-      current: 0,
-      max: 0,
-    },
-  },
-
-  increment: (option: keyof ProgressScreenState) => {
-    return set(
-      produce((state) => {
-        const current = state.progress[option].current + 1;
-        const max = state.progress[option].max < current ? current : state.progress[option].max;
-
-        storageSet(`${option}.current`, current).catch(console.error);
-        if (current >= max) storageSet(`${option}.max`, max).catch(console.error);
-
-        // Update the state mutably with Immer
-        state.progress[option].current = current;
-        state.progress[option].max = max;
-      }),
-    );
-  },
-
-  restart: (option: keyof ProgressScreenState) => {
-    return set(
-      produce((state) => {
-        storageSet(`${option}.current`, 0).catch(console.error);
-        state.progress[option].current = 0; // Restart to 0
-      }),
-    );
-  },
-
-  reset: (option: keyof ProgressScreenState) => {
-    return set(
-      produce((state) => {
-        storageSet(`${option}.current`, 0).catch(console.error);
-        storageSet(`${option}.max`, 0).catch(console.error);
-        state.progress[option] = { current: 0, max: 0 }; // Reset current and max to 0
-      }),
-    );
-  },
-
-  setInitialValues: (values: ProgressScreenState) => {
-    return set(() => ({
-      progress: values,
-    }));
-  },
-}));
+  ),
+);
 
 const usePracticeStore = createSelectors(usePracticeStoreBase);
 

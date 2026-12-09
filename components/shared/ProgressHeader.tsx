@@ -1,13 +1,11 @@
 import ProgressBar from '@/components/shared/ProgressBar';
-import { useFindNavigationParam } from '@/hooks/useFindNavigationParam';
 import usePracticeStore from '@/store/practice';
 import React from 'react';
 import { Dimensions, View } from 'react-native';
 
 const ProgressHeader = () => {
-  const param = useFindNavigationParam('id');
   const progress = usePracticeStore.use.progress();
-  const stats = progress[param as 'definite' | 'indefinite'];
+  const stats = progress.articles;
   const { width: deviceWidth } = Dimensions.get('window');
 
   return (

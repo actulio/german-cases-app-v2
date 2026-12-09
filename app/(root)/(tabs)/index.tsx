@@ -32,7 +32,7 @@ const HomeScreen = () => {
       ({
         ...exercise,
         id: idx.toString(),
-        progress: progress[exercise.path as 'definite' | 'indefinite'],
+        progress: progress.articles,
         color: colors['--color-primary-500'],
       }) as Exercise,
   );

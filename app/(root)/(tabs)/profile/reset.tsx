@@ -1,4 +1,5 @@
 import { Accordion } from '@/components/shared/Accordion';
+import { DRILL_IDS, DRILL_LABELS } from '@/constants/drills/types';
 import usePracticeStore from '@/store/practice';
 import React from 'react';
 import { Alert, Text, TouchableOpacity, View } from 'react-native';
@@ -20,46 +21,24 @@ const ResetScreen = () => {
   const resetProgress = usePracticeStore.use.reset();
 
   const resetOptions: Record<string, ResetCategory[]> = {
-    Articles: [
-      {
-        title: 'Definite',
+    Exercises: DRILL_IDS.map((id) => {
+      const name = DRILL_LABELS[id].toLowerCase();
+      return {
+        title: DRILL_LABELS[id],
         options: [
           {
             label: 'Current',
             action: () =>
-              showConfirmation('Reset current progress for definite articles?', () =>
-                restartProgress('definite'),
-              ),
+              showConfirmation(`Reset current streak for ${name}?`, () => restartProgress(id)),
           },
           {
             label: 'Maximum',
             action: () =>
-              showConfirmation('Reset all progress for definite articles?', () =>
-                resetProgress('definite'),
-              ),
+              showConfirmation(`Reset all progress for ${name}?`, () => resetProgress(id)),
           },
         ],
-      },
-      {
-        title: 'Indefinite',
-        options: [
-          {
-            label: 'Current',
-            action: () =>
-              showConfirmation('Reset current progress for indefinite articles?', () =>
-                restartProgress('indefinite'),
-              ),
-          },
-          {
-            label: 'Maximum',
-            action: () =>
-              showConfirmation('Reset all progress for indefinite articles?', () =>
-                resetProgress('indefinite'),
-              ),
-          },
-        ],
-      },
-    ],
+      };
+    }),
   };
 
   const showConfirmation = (message: string, onConfirm: () => void) => {
