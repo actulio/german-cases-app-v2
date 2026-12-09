@@ -1,4 +1,3 @@
-import AuthProvider from '@/context/authContext';
 import { storageGet } from '@/lib/storage';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import usePracticeStore from '@/store/practice';
@@ -43,9 +42,7 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider>
-      <AuthProvider>
-        <Slot />
-      </AuthProvider>
+      <Slot />
     </ThemeProvider>
   );
 }

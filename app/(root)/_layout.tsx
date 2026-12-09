@@ -1,23 +1,9 @@
 import ProgressHeader from '@/components/shared/ProgressHeader';
-import { useAuthContext } from '@/context/authContext';
 import { useTheme } from '@/hooks/useTheme';
-import { Redirect, Stack } from 'expo-router';
-import { ActivityIndicator } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Stack } from 'expo-router';
 
 export default function AppLayout() {
-  const { loading, isLoggedIn } = useAuthContext();
   const { colors } = useTheme();
-
-  if (loading) {
-    return (
-      <SafeAreaView className="bg-background-primary h-full flex justify-center items-center">
-        <ActivityIndicator className="text-primary-300" size={'large'} />
-      </SafeAreaView>
-    );
-  }
-
-  if (!isLoggedIn) return <Redirect href="/signIn" />;
 
   return (
     <Stack
