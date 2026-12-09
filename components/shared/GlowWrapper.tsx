@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, {
-  cancelAnimation,
+  FadeIn,
+  FadeOut,
   useAnimatedStyle,
   useSharedValue,
   withRepeat,
-  withSequence,
   withTiming,
 } from 'react-native-reanimated';
 
@@ -15,39 +15,40 @@ interface GlowingWrapperProps {
   glowColor: string;
 }
 
-/**
- * Pulsing halo behind the children. Drawn as a view instead of shadow props, which only work on iOS.
- */
-const GlowingWrapper = ({ isGlowing, children, glowColor }: GlowingWrapperProps) => {
-  const glow = useSharedValue(0);
-
+/** Soft pulse; only mounted while glowing, so it can never show at rest. */
+const Halo = ({ color }: { color: string }) => {
+  const pulse = useSharedValue(1);
   useEffect(() => {
-    if (isGlowing) {
-      glow.value = withSequence(
-        withTiming(1, { duration: 250 }),
-        withRepeat(withTiming(0.5, { duration: 700 }), -1, true),
-      );
-    } else {
-      cancelAnimation(glow);
-      glow.value = withTiming(0, { duration: 200 });
-    }
-  }, [isGlowing, glow]);
-
-  const haloStyle = useAnimatedStyle(() => ({
-    opacity: glow.value * 0.7,
-    transform: [{ scale: 1 + glow.value * 0.04 }],
+    pulse.value = withRepeat(withTiming(0.55, { duration: 700 }), -1, true);
+  }, [pulse]);
+  const style = useAnimatedStyle(() => ({
+    opacity: 0.7 * pulse.value,
+    transform: [{ scale: 1 + 0.04 * pulse.value }],
   }));
 
   return (
-    <View>
+    <Animated.View
+      pointerEvents="none"
+      entering={FadeIn.duration(250)}
+      exiting={FadeOut.duration(200)}
+      className="absolute -inset-2"
+    >
       <Animated.View
-        pointerEvents="none"
-        className="absolute -inset-2 rounded-[28px]"
-        style={[{ backgroundColor: glowColor }, haloStyle]}
+        className="flex-1 rounded-[28px]"
+        style={[{ backgroundColor: color }, style]}
       />
-      {children}
-    </View>
+    </Animated.View>
   );
 };
+
+/**
+ * Pulsing halo behind the children. Drawn as a view instead of shadow props, which only work on iOS.
+ */
+const GlowingWrapper = ({ isGlowing, children, glowColor }: GlowingWrapperProps) => (
+  <View>
+    {isGlowing && <Halo color={glowColor} />}
+    {children}
+  </View>
+);
 
 export default GlowingWrapper;
