@@ -1,5 +1,9 @@
 import {
+  ADJECTIVES,
   ADJ_ENDINGS,
+  FRAMES,
+  MASS_NOUNS,
+  NOUNS,
   DRILL_IDS,
   generateQuestion,
   INDEFINITE,
@@ -34,6 +38,40 @@ describe.each(DRILL_IDS)('%s questions', (drill) => {
       if (q.template) expect(q.template.length).toBe(q.gaps.length + 1);
     }
   });
+
+  it('uses every sentence starter and only adjectives that fit the noun', () => {
+    const rng = seeded(11);
+    const starters = new Set<string>();
+    for (let i = 0; i < 4000; i++) {
+      const q = generateQuestion('phrases', rng);
+      const text = q.template!.join(' ');
+      const frame = Object.values(FRAMES)
+        .flat()
+        .map((f) => (typeof f.text === 'string' ? [f.text] : [f.text(false), f.text(true)]))
+        .flat()
+        .find((t) => q.template![0].startsWith(t));
+      expect(frame).toBeDefined();
+      starters.add(frame!.replace(/ (ist|sind) $/, ''));
+      const noun = NOUNS.find(
+        (n) => q.subtitle.startsWith(`${n.word} `) || q.subtitle.startsWith(`${n.plural} `),
+      );
+      if (noun) {
+        const fits = ADJECTIVES[noun.kind].some(
+          (a) => text.includes(` ${a}`) || text.includes(`${a} `) || q.template![0].endsWith(a),
+        );
+        expect(fits).toBe(true);
+      }
+    }
+    expect(starters.size).toBe(18);
+  });
+
+  it('never puts kein in a phrase', () => {
+    const rng = seeded(5);
+    for (let i = 0; i < 2000; i++) {
+      const q = generateQuestion('phrases', rng);
+      expect(q.gaps[0].answer).not.toMatch(/^kein/);
+    }
+  });
 });
 
 describe('grammar spot-checks', () => {
@@ -65,7 +103,7 @@ describe('grammar spot-checks', () => {
     expect(last).toMatch(/(n|s)$/);
     // No countable singular noun without an article.
     for (const q of phrases.filter((p) => p.label === 'no article' && p.stat.gender !== 'plural')) {
-      expect(q.subtitle).toMatch(/^(Kaffee|Wein|Saft|Milch|Suppe|Wasser|Bier) /);
+      expect(MASS_NOUNS.map((m) => m.word)).toContain(q.subtitle.split(' ')[0]);
     }
   });
 });

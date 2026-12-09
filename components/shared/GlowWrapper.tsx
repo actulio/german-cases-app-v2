@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, {
-  cancelAnimation,
+  Easing,
+  FadeIn,
+  FadeOut,
   useAnimatedStyle,
   useSharedValue,
   withRepeat,
-  withSequence,
   withTiming,
 } from 'react-native-reanimated';
 
@@ -16,38 +17,43 @@ interface GlowingWrapperProps {
 }
 
 /**
- * Pulsing halo behind the children. Drawn as a view instead of shadow props, which only work on iOS.
+ * Blurred glow drawn as a box shadow (needs the new architecture on Android, which this app uses). The shape
+ * itself sits under the card, so only the soft edge shows. Mounted only while glowing, so it never shows at rest.
  */
-const GlowingWrapper = ({ isGlowing, children, glowColor }: GlowingWrapperProps) => {
-  const glow = useSharedValue(0);
-
+const Halo = ({ color }: { color: string }) => {
+  const breathe = useSharedValue(1);
   useEffect(() => {
-    if (isGlowing) {
-      glow.value = withSequence(
-        withTiming(1, { duration: 250 }),
-        withRepeat(withTiming(0.5, { duration: 700 }), -1, true),
-      );
-    } else {
-      cancelAnimation(glow);
-      glow.value = withTiming(0, { duration: 200 });
-    }
-  }, [isGlowing, glow]);
-
-  const haloStyle = useAnimatedStyle(() => ({
-    opacity: glow.value * 0.7,
-    transform: [{ scale: 1 + glow.value * 0.04 }],
-  }));
+    breathe.value = withRepeat(
+      withTiming(0.55, { duration: 1200, easing: Easing.inOut(Easing.sin) }),
+      -1,
+      true,
+    );
+  }, [breathe]);
+  const style = useAnimatedStyle(() => ({ opacity: breathe.value }));
 
   return (
-    <View>
+    <Animated.View
+      pointerEvents="none"
+      entering={FadeIn.duration(350)}
+      exiting={FadeOut.duration(250)}
+      className="absolute inset-0"
+    >
       <Animated.View
-        pointerEvents="none"
-        className="absolute -inset-2 rounded-[28px]"
-        style={[{ backgroundColor: glowColor }, haloStyle]}
+        className="flex-1 rounded-3xl"
+        style={[{ backgroundColor: color, boxShadow: `0px 0px 28px 4px ${color}` }, style]}
       />
-      {children}
-    </View>
+    </Animated.View>
   );
 };
+
+/**
+ * Soft glow behind the children. The old iOS-only shadow props did nothing on Android.
+ */
+const GlowingWrapper = ({ isGlowing, children, glowColor }: GlowingWrapperProps) => (
+  <View>
+    {isGlowing && <Halo color={glowColor} />}
+    {children}
+  </View>
+);
 
 export default GlowingWrapper;
