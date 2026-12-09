@@ -165,6 +165,7 @@ found, listed in the final summary.
 ### Out of scope, next round
 
 - j. Expo SDK upgrade (52 → current). Own round: touches every native lib and needs a fresh dev build.
+  Also fixes Android's "not 16 KB page-size compatible" warning shown on launch.
 
 ## Stages
 
@@ -175,7 +176,8 @@ Each stage ends with a working app the author can try.
 2. **Quiz screen + drills** — generic practice screen, 4 drills, explanations, haptics, Home rework,
    header fix, practice-screen animations (1–7).
 3. **Learn + Stats** — reference tables, attempts log, Stats tab.
-4. **Polish** — Home/tab/Profile/Reset items (8–13), a11y pass, remaining small fixes.
+4. **Polish** — Home/tab/Profile/Reset items (8–13), a11y pass, remaining small fixes, and the status-bar
+   area staying white in dark mode (found in Stage 1 testing).
 
 ## Process
 
