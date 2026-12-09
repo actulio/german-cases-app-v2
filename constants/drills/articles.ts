@@ -42,7 +42,7 @@ export const ARTICLE_FORMS: Record<ArticleType, readonly string[]> = {
   indefinite: INDEFINITE_FORMS,
 };
 
-const RULES: Record<ArticleType, Record<CaseOption, string>> = {
+export const ARTICLE_RULES: Record<ArticleType, Record<CaseOption, string>> = {
   definite: {
     nominative: 'The nominative is the dictionary form: der, die, das, plural die.',
     accusative:
@@ -65,7 +65,7 @@ const RULES: Record<ArticleType, Record<CaseOption, string>> = {
 };
 
 export const articleExplanation = (type: ArticleType, c: CaseOption, g: GenderOption) =>
-  `${capitalize(c)} ${g} → ${ARTICLE_TABLES[type][c][g]}. ${RULES[type][c]}`;
+  `${capitalize(c)} ${g} → ${ARTICLE_TABLES[type][c][g]}. ${ARTICLE_RULES[type][c]}`;
 
 export const VARIANT_LABEL: Record<ArticleType, string> = {
   definite: 'der-word',

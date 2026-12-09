@@ -1,6 +1,11 @@
 import { useTheme } from '@/hooks/useTheme';
 import { Tabs } from 'expo-router';
-import { BookOpenCheck, NotebookPen, UserRoundCog } from 'lucide-react-native';
+import {
+  BookOpenCheck,
+  ChartColumnIncreasing,
+  NotebookPen,
+  UserRoundCog,
+} from 'lucide-react-native';
 import { Text, View } from 'react-native';
 
 // notebook-pen
@@ -10,6 +15,7 @@ import { Text, View } from 'react-native';
 const icons = {
   practice: NotebookPen,
   learn: BookOpenCheck,
+  stats: ChartColumnIncreasing,
   profile: UserRoundCog,
 };
 
@@ -19,7 +25,7 @@ const TabIcon = ({
   title,
 }: {
   focused: boolean;
-  iconName: 'practice' | 'learn' | 'profile';
+  iconName: keyof typeof icons;
   title: string;
 }) => {
   const Icon = icons[iconName];
@@ -73,6 +79,16 @@ const TabsLayout = () => {
           animation: 'shift',
           tabBarHideOnKeyboard: true,
           tabBarIcon: ({ focused }) => <TabIcon focused={focused} iconName="learn" title="Learn" />,
+        }}
+      />
+      <Tabs.Screen
+        name="stats"
+        options={{
+          title: 'Stats',
+          headerShown: false,
+          animation: 'shift',
+          tabBarHideOnKeyboard: true,
+          tabBarIcon: ({ focused }) => <TabIcon focused={focused} iconName="stats" title="Stats" />,
         }}
       />
       <Tabs.Screen
