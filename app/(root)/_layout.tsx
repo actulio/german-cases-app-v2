@@ -1,4 +1,3 @@
-import ProgressHeader from '@/components/shared/ProgressHeader';
 import { useTheme } from '@/hooks/useTheme';
 import { Stack } from 'expo-router';
 
@@ -8,19 +7,13 @@ export default function AppLayout() {
   return (
     <Stack
       screenOptions={{
-        headerStyle: { backgroundColor: colors['--color-background-primary'] },
-        headerShadowVisible: false,
+        headerShown: false,
+        contentStyle: { backgroundColor: colors['--color-background-primary'] },
       }}
     >
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen
-        name="(exercises)/articles/[id]" // FIXME: this name flashes going back on Android
-        options={{
-          headerTitle: () => <ProgressHeader />,
-          headerTintColor: colors['--color-primary-300'],
-          contentStyle: { borderBottomWidth: 0 },
-        }}
-      />
+      <Stack.Screen name="(tabs)" />
+      {/* Draws its own header (back + streak bar), so no native title can flash on Android. */}
+      <Stack.Screen name="practice/[drill]" options={{ animation: 'slide_from_right' }} />
     </Stack>
   );
 }

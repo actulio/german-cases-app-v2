@@ -1,4 +1,5 @@
 import { kvStorage } from '@/lib/storage';
+import { colorScheme } from 'nativewind';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
@@ -20,6 +21,10 @@ const useSettingsStore = create<SettingsState>()(
       version: 1,
       storage: createJSONStorage(() => kvStorage),
       partialize: (state) => ({ theme: state.theme }),
+      // Apply the saved theme before the splash hides, so the app never flashes the wrong one.
+      onRehydrateStorage: () => (state) => {
+        if (state) colorScheme.set(state.theme);
+      },
     },
   ),
 );

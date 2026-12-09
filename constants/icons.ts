@@ -7,6 +7,9 @@ import {
   Edit,
   Languages,
   LogOut,
+  MessageSquareText,
+  Highlighter,
+  Users,
   LucideIcon,
   Palette,
   RotateCcw,
@@ -24,6 +27,9 @@ export const makeNativeWindIcon = (Icon: LucideIcon) => {
 };
 
 export const Icons = {
+  MessageSquareText: makeNativeWindIcon(MessageSquareText),
+  Highlighter: makeNativeWindIcon(Highlighter),
+  Users: makeNativeWindIcon(Users),
   LogOut: makeNativeWindIcon(LogOut),
   ArrowRight: makeNativeWindIcon(ArrowRight),
   Bell: makeNativeWindIcon(Bell),
