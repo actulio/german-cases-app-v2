@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, {
+  Easing,
   FadeIn,
   FadeOut,
   useAnimatedStyle,
@@ -15,34 +16,38 @@ interface GlowingWrapperProps {
   glowColor: string;
 }
 
-/** Soft pulse; only mounted while glowing, so it can never show at rest. */
+/**
+ * Blurred glow drawn as a box shadow (needs the new architecture on Android, which this app uses). The shape
+ * itself sits under the card, so only the soft edge shows. Mounted only while glowing, so it never shows at rest.
+ */
 const Halo = ({ color }: { color: string }) => {
-  const pulse = useSharedValue(1);
+  const breathe = useSharedValue(1);
   useEffect(() => {
-    pulse.value = withRepeat(withTiming(0.55, { duration: 700 }), -1, true);
-  }, [pulse]);
-  const style = useAnimatedStyle(() => ({
-    opacity: 0.7 * pulse.value,
-    transform: [{ scale: 1 + 0.04 * pulse.value }],
-  }));
+    breathe.value = withRepeat(
+      withTiming(0.55, { duration: 1200, easing: Easing.inOut(Easing.sin) }),
+      -1,
+      true,
+    );
+  }, [breathe]);
+  const style = useAnimatedStyle(() => ({ opacity: breathe.value }));
 
   return (
     <Animated.View
       pointerEvents="none"
-      entering={FadeIn.duration(250)}
-      exiting={FadeOut.duration(200)}
-      className="absolute -inset-2"
+      entering={FadeIn.duration(350)}
+      exiting={FadeOut.duration(250)}
+      className="absolute inset-0"
     >
       <Animated.View
-        className="flex-1 rounded-[28px]"
-        style={[{ backgroundColor: color }, style]}
+        className="flex-1 rounded-3xl"
+        style={[{ backgroundColor: color, boxShadow: `0px 0px 28px 4px ${color}` }, style]}
       />
     </Animated.View>
   );
 };
 
 /**
- * Pulsing halo behind the children. Drawn as a view instead of shadow props, which only work on iOS.
+ * Soft glow behind the children. The old iOS-only shadow props did nothing on Android.
  */
 const GlowingWrapper = ({ isGlowing, children, glowColor }: GlowingWrapperProps) => (
   <View>
