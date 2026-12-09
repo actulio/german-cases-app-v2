@@ -2,7 +2,7 @@ import ArticleCard from '@/components/articles/ArticleCard';
 import GridOptions from '@/components/articles/GridOptions';
 import BottomSheet from '@/components/shared/BottomSheet';
 import ContinueButton from '@/components/shared/ContinueButton';
-import { ALL_ARTICLES, ARTICLE_OPTIONS, ArticleType, CASES, GENDERS } from '@/constants/articles';
+import { ARTICLE_FORMS, ARTICLE_TABLES, ArticleType, CASES, GENDERS } from '@/constants/drills';
 import usePracticeStore from '@/store/practice';
 
 import { useLocalSearchParams } from 'expo-router';
@@ -18,7 +18,7 @@ const getRandomOption = () => {
 
 const ArticleExercises = () => {
   const { id } = useLocalSearchParams<{ id: ArticleType }>();
-  const [articlesToShuffle, setArticlesToShuffle] = useState<string[]>([...ARTICLE_OPTIONS[id]]);
+  const [articlesToShuffle, setArticlesToShuffle] = useState<string[]>([...ARTICLE_FORMS[id]]);
   const [selected, setSelected] = useState('');
   const [randomOption, setRandomOption] = useState(getRandomOption());
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -26,7 +26,7 @@ const ArticleExercises = () => {
   const resetProgress = usePracticeStore.use.restart();
 
   const isCorrect =
-    isSubmitted && ALL_ARTICLES[id][randomOption.gCase][randomOption.gender] === selected;
+    isSubmitted && ARTICLE_TABLES[id][randomOption.gCase][randomOption.gender] === selected;
 
   const shuffleData = () => {
     const shuffled = [...articlesToShuffle].sort(() => Math.random() - 0.5);
@@ -78,7 +78,7 @@ const ArticleExercises = () => {
       <BottomSheet
         isCorrect={isCorrect}
         shouldShow={isSubmitted}
-        text={ALL_ARTICLES[id][randomOption.gCase][randomOption.gender]}
+        text={ARTICLE_TABLES[id][randomOption.gCase][randomOption.gender]}
       />
     </View>
   );

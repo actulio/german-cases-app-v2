@@ -1,5 +1,5 @@
 import GlowingWrapper from '@/components/shared/GlowWrapper';
-import { CaseOption, GenderOption } from '@/constants/articles';
+import { CaseOption, GenderOption } from '@/constants/drills';
 import { useTheme } from '@/hooks/useTheme';
 import React, { useEffect } from 'react';
 import { Text, View } from 'react-native';
