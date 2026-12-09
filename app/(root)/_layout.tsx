@@ -1,40 +1,19 @@
-import ProgressHeader from '@/components/shared/ProgressHeader';
-import { useAuthContext } from '@/context/authContext';
 import { useTheme } from '@/hooks/useTheme';
-import { Redirect, Stack } from 'expo-router';
-import { ActivityIndicator } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Stack } from 'expo-router';
 
 export default function AppLayout() {
-  const { loading, isLoggedIn } = useAuthContext();
   const { colors } = useTheme();
-
-  if (loading) {
-    return (
-      <SafeAreaView className="bg-background-primary h-full flex justify-center items-center">
-        <ActivityIndicator className="text-primary-300" size={'large'} />
-      </SafeAreaView>
-    );
-  }
-
-  if (!isLoggedIn) return <Redirect href="/signIn" />;
 
   return (
     <Stack
       screenOptions={{
-        headerStyle: { backgroundColor: colors['--color-background-primary'] },
-        headerShadowVisible: false,
+        headerShown: false,
+        contentStyle: { backgroundColor: colors['--color-background-primary'] },
       }}
     >
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen
-        name="(exercises)/articles/[id]" // FIXME: this name flashes going back on Android
-        options={{
-          headerTitle: () => <ProgressHeader />,
-          headerTintColor: colors['--color-primary-300'],
-          contentStyle: { borderBottomWidth: 0 },
-        }}
-      />
+      <Stack.Screen name="(tabs)" />
+      {/* Draws its own header (back + streak bar), so no native title can flash on Android. */}
+      <Stack.Screen name="practice/[drill]" options={{ animation: 'slide_from_right' }} />
     </Stack>
   );
 }

@@ -7,11 +7,13 @@ export default function ProfileLayout() {
   return (
     <Stack
       screenOptions={{
-        headerStyle: { backgroundColor: colors['--color-background-secondary'] },
+        headerStyle: { backgroundColor: colors['--color-background-primary'] },
+        headerShadowVisible: false,
+        headerTitleStyle: { fontFamily: 'Rubik-Medium' },
         headerTintColor: colors['--color-text-primary'],
       }}
     >
-      <Stack.Screen name="index" options={{ title: 'Profile', headerShown: false }} />
+      <Stack.Screen name="index" options={{ title: 'Settings', headerShown: false }} />
       <Stack.Screen name="theme" options={{ title: 'Theme' }} />
       <Stack.Screen name="reset" options={{ title: 'Reset' }} />
     </Stack>

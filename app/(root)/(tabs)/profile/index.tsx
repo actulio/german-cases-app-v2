@@ -1,89 +1,64 @@
-import { Icons } from '@/constants/icons';
-import { useAuthContext } from '@/context/authContext';
-import { logout } from '@/lib/appwrite';
+import { useTheme } from '@/hooks/useTheme';
+import useSettingsStore from '@/store/settings';
 import { useRouter } from 'expo-router';
-import { ArrowRight, LogOut, LucideIcon } from 'lucide-react-native';
-import { Alert, Image, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { ChevronRight, LucideIcon, Palette, RotateCcw } from 'lucide-react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-interface SettingsItemProp {
+const THEME_LABEL = { light: 'Light', dark: 'Dark', system: 'System' } as const;
+
+const SettingsItem = ({
+  Icon,
+  title,
+  value,
+  onPress,
+}: {
   Icon: LucideIcon;
   title: string;
-  onPress?: () => void;
-  color?: string;
-  showArrow?: boolean;
-}
-
-const SettingsItem = ({ Icon, title, onPress, color, showArrow = true }: SettingsItemProp) => (
-  <TouchableOpacity onPress={onPress} className="flex flex-row items-center justify-between py-3 ">
-    <View className="flex flex-row items-center gap-3">
-      <Icon className={`${color || 'text-text-primary'} size-6`} />
-      <Text className={`${color || 'text-text-primary'} text-md font-rubik-medium `}>{title}</Text>
-    </View>
-
-    {showArrow && <ArrowRight className={`${color || 'text-text-primary'} size-5`} />}
-  </TouchableOpacity>
-);
+  value?: string;
+  onPress: () => void;
+}) => {
+  const { colors } = useTheme();
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={value ? `${title}, ${value}` : title}
+      className="flex-row items-center py-4 px-4 active:opacity-60"
+    >
+      <Icon size={22} color={colors['--color-text-primary']} />
+      <Text className="flex-1 ml-3 text-base font-rubik-medium text-text-primary">{title}</Text>
+      {value && <Text className="font-rubik text-text-inactive mr-1">{value}</Text>}
+      <ChevronRight size={20} color={colors['--color-text-inactive']} />
+    </Pressable>
+  );
+};
 
 const Profile = () => {
-  const { user, refetch } = useAuthContext();
   const router = useRouter();
-
-  const handleLogout = async () => {
-    const result = await logout();
-    if (result) {
-      Alert.alert('Success', 'Logged out successfully');
-      refetch();
-    } else {
-      Alert.alert('Error', 'Failed to logout');
-    }
-  };
+  const theme = useSettingsStore((s) => s.theme);
 
   return (
-    <SafeAreaView className="h-full bg-background-primary">
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerClassName="pb-32 px-7">
-        <View className="flex flex-row items-center justify-between mt-5">
-          <Text className="text-xl font-rubik-bold text-text-primary">Profile</Text>
-          <Icons.Bell className="text-5 text-text-primary" />
-        </View>
-
-        <View className="flex flex-row justify-center mt-5">
-          <View className="flex flex-col items-center relative mt-5">
-            <Image
-              source={{ uri: user?.avatar }}
-              className="size-44 relative rounded-full bg-background-secondary"
-            />
-            <TouchableOpacity className="absolute bottom-11 right-2">
-              <Icons.Edit className="size-7 text-text-primary" />
-            </TouchableOpacity>
-
-            <Text className="text-2xl font-rubik-bold mt-2 text-text-primary">{user?.name}</Text>
-          </View>
-        </View>
-
-        <View className="flex flex-col mt-10">
-          <SettingsItem Icon={Icons.Languages} title="App language" />
+    <SafeAreaView edges={['top']} className="flex-1 bg-background-primary">
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerClassName="pb-10 px-5">
+        <Text
+          accessibilityRole="header"
+          className="font-rubik-bold text-3xl text-text-primary mt-6 mb-4"
+        >
+          Settings
+        </Text>
+        <View className="rounded-2xl bg-background-secondary overflow-hidden">
           <SettingsItem
-            Icon={Icons.RotateCcw}
-            title="Reset progress"
-            onPress={() => router.push('/profile/reset')}
-          />
-        </View>
-
-        <View className="flex flex-col mt-5 border-t border-text-primary pt-5 border-primary-200">
-          <SettingsItem
-            Icon={Icons.Palette}
+            Icon={Palette}
             title="Theme"
+            value={THEME_LABEL[theme]}
             onPress={() => router.push('/profile/theme')}
           />
-        </View>
-
-        <View className="flex flex-col border-t mt-5 pt-5 border-text-primary">
+          <View className="h-px mx-4 bg-background-tertiary" />
           <SettingsItem
-            Icon={LogOut}
-            title="Logout"
-            color="text-error-500"
-            showArrow={false}
-            onPress={handleLogout}
+            Icon={RotateCcw}
+            title="Reset progress and stats"
+            onPress={() => router.push('/profile/reset')}
           />
         </View>
       </ScrollView>

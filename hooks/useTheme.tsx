@@ -7,5 +7,5 @@ export const useTheme = () => {
   if (!context) {
     throw new Error('useTheme must be used within a ThemeProvider');
   }
-  return { colors: themeColors[context.theme] };
+  return { colors: themeColors[context.theme], isDark: context.theme === 'dark' };
 };

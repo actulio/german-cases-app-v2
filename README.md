@@ -4,13 +4,14 @@
 
 I'm relearning German and wanted to refresh what I [previously learned](https://github.com/actulio/german-cases-app/) using React Native. To do so, I decided to build a second version of my old app—this time with the latest technologies and more complex code.
 
-The app features a file-based routing system, animations powered by [React Native Reanimated v3](https://docs.swmansion.com/react-native-reanimated/), stack and bottom tab navigators, [Zustand](https://zustand-demo.pmnd.rs/) for state management, [Appwrite](https://appwrite.io/) and Google OAuth for authentication, [Tailwind CSS](https://tailwindcss.com/) with [NativeWind](https://www.nativewind.dev/) for styling, and much more.
+The app features a file-based routing system, animations powered by [React Native Reanimated v3](https://docs.swmansion.com/react-native-reanimated/), stack and bottom tab navigators, [Zustand](https://zustand-demo.pmnd.rs/) for state management, [Tailwind CSS](https://tailwindcss.com/) with [NativeWind](https://www.nativewind.dev/) for styling, and much more.
+
+Earlier versions required a Google login through Appwrite. It was removed because progress is stored only on the device; see [docs/appwrite-auth.md](docs/appwrite-auth.md) for how it worked and how to restore it.
 
 ## Screenshots and how to play
 
 The user selects an answer from six available options, while questions are displayed randomly on the main card. A progress bar at the top tracks the current correct streak. On the Profile page, users can switch between light and dark themes and reset their progress.
 
-![Login Screen](demo/login.png)
 ![Usage](demo/usage.gif)
 
 ## Installation

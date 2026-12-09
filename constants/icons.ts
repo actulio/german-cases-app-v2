@@ -1,16 +1,10 @@
 import {
-  ArrowRight,
-  Bell,
   Book,
-  BookA,
   ChevronDown,
-  Edit,
-  Languages,
-  LogOut,
+  Highlighter,
+  MessageSquareText,
+  Users,
   LucideIcon,
-  Palette,
-  RotateCcw,
-  SunMoon,
 } from 'lucide-react-native';
 import { cssInterop } from 'nativewind';
 
@@ -24,17 +18,11 @@ export const makeNativeWindIcon = (Icon: LucideIcon) => {
 };
 
 export const Icons = {
-  LogOut: makeNativeWindIcon(LogOut),
-  ArrowRight: makeNativeWindIcon(ArrowRight),
-  Bell: makeNativeWindIcon(Bell),
-  Edit: makeNativeWindIcon(Edit),
-  Palette: makeNativeWindIcon(Palette),
-  RotateCcw: makeNativeWindIcon(RotateCcw),
-  SunMoon: makeNativeWindIcon(SunMoon),
-  Languages: makeNativeWindIcon(Languages),
-  ChevronDown: makeNativeWindIcon(ChevronDown),
-  BookA: makeNativeWindIcon(BookA),
   Book: makeNativeWindIcon(Book),
+  ChevronDown: makeNativeWindIcon(ChevronDown),
+  Highlighter: makeNativeWindIcon(Highlighter),
+  Users: makeNativeWindIcon(Users),
+  MessageSquareText: makeNativeWindIcon(MessageSquareText),
 };
 
 export type IconName = keyof typeof Icons;

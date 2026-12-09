@@ -1,38 +1,58 @@
-import React, { useEffect } from 'react';
-import { Text } from 'react-native';
-import Animated, { useSharedValue, withSpring } from 'react-native-reanimated';
+import React from 'react';
+import { Text, View } from 'react-native';
+import Animated, { SlideInDown, SlideOutDown, ZoomIn } from 'react-native-reanimated';
 
 interface BottomSheetProps {
   shouldShow: boolean;
   isCorrect: boolean;
-  text: string;
+  /** The full correct answer, e.g. "dem" or "mit dem alten Mann". */
+  answer: string;
+  explanation: string;
+  newBest: number | null;
+  /** Space kept free at the bottom for the Continue button. */
+  bottomInset: number;
+  onHeight?: (height: number) => void;
 }
 
-const BottomSheet = ({ shouldShow, isCorrect, text }: BottomSheetProps) => {
-  const height = useSharedValue(0);
-
-  useEffect(() => {
-    height.value = withSpring(shouldShow ? 160 : 0, { damping: 80, stiffness: 200 });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shouldShow]);
+/** Result panel under the question. Its height follows the content; slides in and out. */
+const BottomSheet = ({
+  shouldShow,
+  isCorrect,
+  answer,
+  explanation,
+  newBest,
+  bottomInset,
+  onHeight,
+}: BottomSheetProps) => {
+  if (!shouldShow) return null;
 
   return (
-    <>
-      {shouldShow ? (
-        <Animated.View
-          className={`${isCorrect ? 'bg-success-300' : 'bg-error-300'} w-full absolute bottom-0 px-5 py-3`}
-          style={{ height }}
-        >
-          {isCorrect ? (
-            <Text className="font-rubik-medium text-xl text-text-active">Correct!</Text>
-          ) : (
-            <Text className="font-rubik-medium text-xl text-text-active">
-              The correct answer is: {text.charAt(0).toUpperCase().concat(text.slice(1))}
-            </Text>
-          )}
-        </Animated.View>
-      ) : null}
-    </>
+    <Animated.View
+      entering={SlideInDown.springify().damping(20).stiffness(180)}
+      exiting={SlideOutDown.duration(200)}
+      className={`${isCorrect ? 'bg-success-500' : 'bg-error-500'} w-full absolute bottom-0 px-6 pt-5 rounded-t-3xl`}
+      style={{ paddingBottom: bottomInset }}
+      accessibilityLiveRegion="polite"
+      onLayout={(e) => onHeight?.(e.nativeEvent.layout.height)}
+    >
+      <View className="flex-row items-center justify-between">
+        <Text className="font-rubik-bold text-2xl text-text-active">
+          {isCorrect ? 'Correct!' : 'Not quite'}
+        </Text>
+        {newBest !== null && (
+          <Animated.View
+            entering={ZoomIn.delay(250).springify()}
+            className="rounded-full px-3 py-1 bg-text-active"
+          >
+            <Text className="font-rubik-bold text-success-700">New best: {newBest}</Text>
+          </Animated.View>
+        )}
+      </View>
+      {!isCorrect && (
+        <Text className="font-rubik-medium text-xl text-text-active mt-2">Answer: {answer}</Text>
+      )}
+      <Text className="font-rubik text-base text-text-active mt-2">{explanation}</Text>
+    </Animated.View>
   );
 };
 

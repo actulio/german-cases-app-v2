@@ -52,6 +52,7 @@ module.exports = {
           300: 'var(--color-success-300)',
           500: 'var(--color-success-500)',
           700: 'var(--color-success-700)',
+          text: 'var(--color-success-text)',
         },
         shadow: {
           500: 'var(--color-shadow-500)',

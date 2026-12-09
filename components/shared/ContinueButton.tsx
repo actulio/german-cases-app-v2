@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Text, TouchableWithoutFeedback, View } from 'react-native';
+import { Pressable, Text } from 'react-native';
 import Animated, {
   Easing,
   interpolate,
@@ -14,11 +14,12 @@ interface Props {
   isCorrect: boolean;
   isSubmitted: boolean;
   onPress: () => void;
+  bottom: number;
 }
 
 const DURATION = 300;
 
-const ContinueButton = ({ hasSelection, isCorrect, isSubmitted, onPress }: Props) => {
+const ContinueButton = ({ hasSelection, isCorrect, isSubmitted, onPress, bottom }: Props) => {
   const continueY = useSharedValue(0);
   const nextY = useSharedValue(30); // Start off-screen
 
@@ -44,8 +45,7 @@ const ContinueButton = ({ hasSelection, isCorrect, isSubmitted, onPress }: Props
         easing: Easing.out(Easing.quad),
       });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isSubmitted]);
+  }, [isSubmitted, continueY, nextY]);
 
   const continueStyle = useAnimatedStyle(() => {
     // Calculate opacity based on position for smoother transition
@@ -86,18 +86,22 @@ const ContinueButton = ({ hasSelection, isCorrect, isSubmitted, onPress }: Props
   const { colors, textColor } = getButtonStyles();
 
   return (
-    <TouchableWithoutFeedback disabled={!hasSelection} onPress={onPress} className="flex-1">
-      <View
-        className={`${colors} items-center justify-center absolute bottom-0 left-0 right-0 h-[60px] m-[50px] rounded-full border border-b-4 z-20 overflow-hidden`}
-      >
-        <Animated.View className="absolute" style={continueStyle}>
-          <Text className={`${textColor} text-2xl font-rubik-bold`}>Answer</Text>
-        </Animated.View>
-        <Animated.View className="absolute" style={nextStyle}>
-          <Text className={`${textColor} text-2xl font-rubik-bold`}>Next</Text>
-        </Animated.View>
-      </View>
-    </TouchableWithoutFeedback>
+    <Pressable
+      disabled={!hasSelection}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={isSubmitted ? 'Next question' : 'Check answer'}
+      accessibilityState={{ disabled: !hasSelection }}
+      className={`${colors} items-center justify-center absolute left-6 right-6 h-[60px] rounded-full border border-b-4 z-20 overflow-hidden active:opacity-80`}
+      style={{ bottom }}
+    >
+      <Animated.View className="absolute" style={continueStyle}>
+        <Text className={`${textColor} text-2xl font-rubik-bold`}>Check</Text>
+      </Animated.View>
+      <Animated.View className="absolute" style={nextStyle}>
+        <Text className={`${textColor} text-2xl font-rubik-bold`}>Next</Text>
+      </Animated.View>
+    </Pressable>
   );
 };
 

@@ -1,53 +1,26 @@
-import { Moon, Sun } from 'lucide-react-native';
-import { useColorScheme } from 'nativewind';
+import Segmented, { SegmentOption } from '@/components/shared/Segmented';
+import useSettingsStore, { ThemePreference } from '@/store/settings';
+import { Moon, Smartphone, Sun } from 'lucide-react-native';
 import React from 'react';
-import { Pressable, Text, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { Text, View } from 'react-native';
 
-const SWITCH_WIDTH = 80;
-const SWITCH_HEIGHT = 30;
-const CIRCLE_SIZE = 26;
+const OPTIONS: SegmentOption<ThemePreference>[] = [
+  { value: 'light', label: 'Light', Icon: Sun },
+  { value: 'dark', label: 'Dark', Icon: Moon },
+  { value: 'system', label: 'System', Icon: Smartphone },
+];
 
 const ThemeScreen = () => {
-  const { toggleColorScheme, colorScheme } = useColorScheme();
-  const isDarkMode = colorScheme === 'dark';
+  const preference = useSettingsStore((s) => s.theme);
+  const setTheme = useSettingsStore((s) => s.setTheme);
 
-  const translateX = useSharedValue(isDarkMode ? -CIRCLE_SIZE : CIRCLE_SIZE);
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: withTiming(translateX.value, { duration: 300 }) }],
-  }));
-
-  const handleToggle = () => {
-    translateX.value = !isDarkMode ? -CIRCLE_SIZE : CIRCLE_SIZE;
-    toggleColorScheme();
-  };
   return (
-    <View className="flex-1 bg-background-primary">
-      <View className="justify-between items-center mt-8 mx-4 p-4 rounded-xl bg-background-secondary flex-row gap-5">
-        <Text className="font-rubik text-text-primary text-lg">Toggle Dark Mode</Text>
-        <Pressable
-          onPress={handleToggle}
-          className="flex-row items-center justify-center px-2 rounded-full bg-background-primary"
-          style={{ width: SWITCH_WIDTH, height: SWITCH_HEIGHT }}
-        >
-          <Sun color="#facc15" size={18} />
-          <Moon style={{ marginLeft: 'auto' }} color="#4A90E2" size={18} />
-          <Animated.View
-            className="bg-background-tertiary"
-            style={[
-              {
-                position: 'absolute',
-                width: CIRCLE_SIZE,
-                height: CIRCLE_SIZE,
-                borderRadius: CIRCLE_SIZE / 2,
-                elevation: 5,
-              },
-              animatedStyle,
-            ]}
-          />
-        </Pressable>
-      </View>
+    <View className="flex-1 bg-background-primary px-4">
+      <Text className="font-rubik-medium text-text-primary text-lg mt-8 mb-3">Appearance</Text>
+      <Segmented options={OPTIONS} value={preference} onChange={setTheme} a11ySuffix="theme" />
+      <Text className="font-rubik text-text-inactive mt-3">
+        System follows your phone&apos;s light or dark setting.
+      </Text>
     </View>
   );
 };

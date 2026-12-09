@@ -1,15 +1,24 @@
 import { useTheme } from '@/hooks/useTheme';
 import { Tabs } from 'expo-router';
-import { BookOpenCheck, NotebookPen, UserRoundCog } from 'lucide-react-native';
-import { Text, View } from 'react-native';
-
-// notebook-pen
-// user-round-cog
-// book-open-check
+import {
+  BookOpenCheck,
+  ChartColumnIncreasing,
+  NotebookPen,
+  UserRoundCog,
+} from 'lucide-react-native';
+import { useEffect } from 'react';
+import { View } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 
 const icons = {
   practice: NotebookPen,
   learn: BookOpenCheck,
+  stats: ChartColumnIncreasing,
   profile: UserRoundCog,
 };
 
@@ -19,23 +28,40 @@ const TabIcon = ({
   title,
 }: {
   focused: boolean;
-  iconName: 'practice' | 'learn' | 'profile';
+  iconName: keyof typeof icons;
   title: string;
 }) => {
   const Icon = icons[iconName];
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
+  // Light purple reads on the dark bar; the deeper one on white.
+  const active = colors[isDark ? '--color-primary-300' : '--color-primary-500'];
+  const focus = useSharedValue(focused ? 1 : 0);
+
+  useEffect(() => {
+    focus.value = withTiming(focused ? 1 : 0, { duration: 220, easing: Easing.out(Easing.cubic) });
+  }, [focused, focus]);
+
+  // Same icon size always; it lifts a little and the label fades in, so nothing jumps.
+  const iconStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: -3 * focus.value }, { scale: 1 + 0.08 * focus.value }],
+  }));
+  const labelStyle = useAnimatedStyle(() => ({
+    opacity: focus.value,
+    transform: [{ translateY: 4 * (1 - focus.value) }],
+  }));
 
   return (
-    <View className="flex-1 mt-3 flex flex-col items-center">
-      <Icon
-        size={focused ? 18 : 24}
-        color={focused ? colors['--color-primary-500'] : colors['--color-text-inactive']}
-      />
-      {focused && (
-        <Text className="text-primary-300 font-rubik-medium text-xs w-full text-center mt-1">
-          {title}
-        </Text>
-      )}
+    <View className="flex-1 mt-3 items-center" accessibilityLabel={title}>
+      <Animated.View style={iconStyle}>
+        <Icon size={22} color={focused ? active : colors['--color-text-inactive']} />
+      </Animated.View>
+      <Animated.Text
+        numberOfLines={1}
+        style={[{ color: active }, labelStyle]}
+        className="font-rubik-medium text-xs w-full text-center"
+      >
+        {title}
+      </Animated.Text>
     </View>
   );
 };
@@ -76,14 +102,24 @@ const TabsLayout = () => {
         }}
       />
       <Tabs.Screen
+        name="stats"
+        options={{
+          title: 'Stats',
+          headerShown: false,
+          animation: 'shift',
+          tabBarHideOnKeyboard: true,
+          tabBarIcon: ({ focused }) => <TabIcon focused={focused} iconName="stats" title="Stats" />,
+        }}
+      />
+      <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
+          title: 'Settings',
           headerShown: false,
           animation: 'shift',
           tabBarHideOnKeyboard: true,
           tabBarIcon: ({ focused }) => (
-            <TabIcon focused={focused} iconName="profile" title="Profile" />
+            <TabIcon focused={focused} iconName="profile" title="Settings" />
           ),
         }}
       />
