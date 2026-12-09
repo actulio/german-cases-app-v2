@@ -213,3 +213,13 @@ Calls made while building, beyond the decisions above:
 - The native splash follows the phone's light/dark setting, not the app's theme; that can't be changed
   without the SDK round.
 - Practice button reads **Check** (was "Answer") so it isn't confused with the sheet's "Answer: …".
+
+### Phrases round 2 (2026-12-09)
+
+- Several sentence starters per case (18 in all, e.g. für / ohne / Ich mag; mit / außer / Ich helfe;
+  wegen / trotz / statt / innerhalb), so the opening words don't give the case away. No prepositions that
+  usually contract with the article (zum, beim, vom, im) and no two-way prepositions.
+- Each noun has a kind (person, animal, thing, food, place); adjectives are listed per kind so pairs make
+  sense, and a few starters are limited to kinds they fit ("Ich helfe" only people and animals).
+- 54 nouns, 8 mass nouns. "with ein" phrases are singular only (plural kein- reads oddly after
+  prepositions: "ohne keine Männer"); plural kein- is still drilled in Articles and Adjective endings.
