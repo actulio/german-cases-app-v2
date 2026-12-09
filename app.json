@@ -14,7 +14,8 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "monochromeImage": "./assets/images/monochrome-icon.png",
+        "backgroundColor": "#6A40D6"
       },
       "package": "com.actulio.germancasesappv2"
     },

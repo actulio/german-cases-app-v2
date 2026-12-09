@@ -17,6 +17,7 @@ export const LIGHT_THEME: ColorVars = {
   '--color-tertiary-700': '#2A9C84',
 
   '--color-background-primary': '#FFFFFF',
+  '--color-tabbar': '#F5F3FA', // a touch off the background so the bar reads without a border line
   '--color-background-secondary': '#e2e5e9',
   '--color-background-tertiary': '#a9b1bc',
   '--color-background-quaternary': '#657081',
@@ -58,6 +59,7 @@ export const DARK_THEME = {
   // '--color-background-quaternary': '#576175',
 
   '--color-background-primary': '#20242c',
+  '--color-tabbar': '#282d37', // a touch lighter than the background (Material-style raised bar)
   '--color-background-secondary': '#363c4a',
   '--color-background-tertiary': '#576175',
   '--color-background-quaternary': '#121417',

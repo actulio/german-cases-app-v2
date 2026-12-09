@@ -1,11 +1,6 @@
 import { useTheme } from '@/hooks/useTheme';
 import { Tabs } from 'expo-router';
-import {
-  BookOpenCheck,
-  ChartColumnIncreasing,
-  NotebookPen,
-  UserRoundCog,
-} from 'lucide-react-native';
+import { BookOpen, ChartNoAxesColumn, Dumbbell, Settings } from 'lucide-react-native';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, {
@@ -16,10 +11,10 @@ import Animated, {
 } from 'react-native-reanimated';
 
 const icons = {
-  practice: NotebookPen,
-  learn: BookOpenCheck,
-  stats: ChartColumnIncreasing,
-  profile: UserRoundCog,
+  practice: Dumbbell,
+  learn: BookOpen,
+  stats: ChartNoAxesColumn,
+  profile: Settings,
 };
 
 const TabIcon = ({
@@ -53,7 +48,13 @@ const TabIcon = ({
   return (
     <View className="flex-1 mt-3 items-center" accessibilityLabel={title}>
       <Animated.View style={iconStyle}>
-        <Icon size={22} color={focused ? active : colors['--color-text-inactive']} />
+        {/* Active icon gets a soft fill so the selected tab reads at a glance. */}
+        <Icon
+          size={22}
+          color={focused ? active : colors['--color-text-inactive']}
+          fill={focused ? active : 'transparent'}
+          fillOpacity={focused ? 0.25 : 0}
+        />
       </Animated.View>
       <Animated.Text
         numberOfLines={1}
@@ -67,14 +68,20 @@ const TabIcon = ({
 };
 
 const TabsLayout = () => {
+  const { colors } = useTheme();
+
   return (
     <Tabs
       screenOptions={{
         tabBarShowLabel: false,
-        tabBarBackground: () => <View className="bg-background-primary flex-1"></View>,
+        // Scenes are painted with the app background; without this the 'shift' animation
+        // shows React Navigation's default light background between tabs (white flash).
+        sceneStyle: { backgroundColor: colors['--color-background-primary'] },
         tabBarStyle: {
-          // position: 'absolute',
-          borderTopWidth: 1,
+          backgroundColor: colors['--color-tabbar'],
+          borderTopWidth: 0,
+          elevation: 0,
+          shadowOpacity: 0,
           minHeight: 70,
         },
       }}
