@@ -7,7 +7,6 @@
     "icon": "./assets/images/icon.png",
     "scheme": "gca-v2",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.actulio.german-cases-app-v2"

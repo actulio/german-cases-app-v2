@@ -28,7 +28,7 @@ const BottomSheet = ({
 
   return (
     <Animated.View
-      entering={SlideInDown.springify().damping(20).stiffness(180)}
+      entering={SlideInDown.springify().damping(20).stiffness(180).mass(1)}
       exiting={SlideOutDown.duration(200)}
       className={`${isCorrect ? 'bg-success-500' : 'bg-error-500'} w-full absolute bottom-0 px-6 pt-5 rounded-t-3xl`}
       style={{ paddingBottom: bottomInset }}
@@ -41,7 +41,7 @@ const BottomSheet = ({
         </Text>
         {newBest !== null && (
           <Animated.View
-            entering={ZoomIn.delay(250).springify()}
+            entering={ZoomIn.delay(250).springify().damping(10).stiffness(100).mass(1)}
             className="rounded-full px-3 py-1 bg-text-active"
           >
             <Text className="font-rubik-bold text-success-700">New best: {newBest}</Text>
