@@ -118,13 +118,69 @@ Generators live in `constants/drills/*` (pure functions, data tables next to the
   initials avatar), why it was there (learning Appwrite), why removed (progress was local-only, so login
   guarded nothing and blocked offline start), and how to bring it back (tag + env vars). Link from README.
 
-### Bug fixes in scope
+### UI, animation and transition improvements (all in scope)
 
-- Indefinite acc. neuter `eines` → `ein`.
-- `storageGet` JSON parsing inconsistency (MMKV path).
-- Android header-title flash on back (FIXME) — attempt; leave note if not reproducible.
-- `onPressIn` workaround in GridOptions — keep behavior, it's intentional.
-- Any others found during implementation, listed in the final summary.
+The existing UI was hand-built while learning the libraries; treat it as a draft, not a baseline.
+
+Practice screen:
+1. Card slides/fades out and the next one in (Reanimated `entering`/`exiting`, keyed per question).
+2. Grid feedback after submit: your pick red, correct option green; press-scale on options.
+3. Result sheet: animates out (not unmounted instantly), height fits content (explanations).
+4. Correct-answer glow that also works on Android (shadow props are iOS-only today).
+5. Streak moments: red flash on streak break; "New best!" celebration when beating max.
+6. Progress bar: smooth easing (replace `Easing.in(bounce)`), animate via transform/scale, not width %.
+7. Card grows to fit content (phrases).
+
+Home: 8. staggered entry + press-scale on drill rows; 9. "today" summary (answers · accuracy) replacing
+"List of exercises:", tapping opens Stats.
+
+Tabs/navigation: 10. animated tab icon/label (no 24→18 jump, no label pop); 11. smoother push into a
+drill; Android header flash fixed.
+
+Profile: 12. remove dead controls (bell, avatar edit, "App language"); 13. rebuild Reset for 4 drills +
+"clear stats", with a robust accordion; 14. Theme: Light / Dark / **System**, persisted.
+
+Stats and Learn get the same care from the start (bars/heatmap animate in, tables expand smoothly).
+
+### Review findings (all in scope)
+
+- a. Contrast: white text on light success/error sheets and orange-on-purple card subtitle fail WCAG AA —
+  adjust palette so every text/background pair passes.
+- b. Theme choice not persisted (resets each launch) — fixed with item 14.
+- c. Progress loads after splash hides (Home flashes 0/"Start") — load before hiding splash.
+- d. Options select on `onPressIn` (selects while brushing/scrolling); no accessibility labels/roles —
+  use `Pressable` `onPress`, find the real iOS cause, add a11y labels/roles.
+- e. Fixed sizes (80px options, 250px card, `Dimensions`-based header) — size to content.
+- f. Tests: see Verification (deliberately light).
+- g. Replace hand-written `storageSet` calls inside Immer producers with Zustand `persist` + MMKV storage
+  (Expo Go → AsyncStorage fallback kept); migration lives in persist's `migrate`.
+- h. Replace `useFindNavigationParam` header hack: each screen sets its own header.
+- i. Small: deprecated Reanimated `Layout` → `LinearTransition`; fix suppressed `exhaustive-deps`
+  instead of disabling; drop duplicate runtime font loading only if the config plugin covers it in the
+  dev build; dark-theme `error-300` near-black.
+
+Bug fixes: indefinite acc. neuter `eines` → `ein`; `storageGet` JSON parsing inconsistency; any others
+found, listed in the final summary.
+
+### Out of scope, next round
+
+- j. Expo SDK upgrade (52 → current). Own round: touches every native lib and needs a fresh dev build.
+
+## Stages
+
+Each stage ends with a working app the author can try.
+
+1. **Foundations** — remove login (tag + doc), Zustand persist + migration, grammar data + generators
+   with tests, palette contrast, theme persistence + System.
+2. **Quiz screen + drills** — generic practice screen, 4 drills, explanations, haptics, Home rework,
+   header fix, practice-screen animations (1–7).
+3. **Learn + Stats** — reference tables, attempts log, Stats tab.
+4. **Polish** — Home/tab/Profile/Reset items (8–13), a11y pass, remaining small fixes.
+
+## Process
+
+Personal project: no multi-agent review loops. Implementation is done inline, one commit per logical step,
+checked on the emulator at the end of each stage.
 
 ## Left to the builder
 
@@ -134,9 +190,10 @@ Generators live in `constants/drills/*` (pure functions, data tables next to the
 
 ## Verification
 
-- Unit tests (jest-expo, already configured) for every data table and generator: correct answer always in
-  options, ≤ 6 options, no duplicates, known spot-checks (e.g. dative fem. after ein → `-en`; strong dat. masc.
-  → `-em`; `euer` acc. masc. → `euren`).
+- Tests are deliberately light (personal app): one test file for the grammar data + generators (correct
+  answer always in options, ≤ 6 options, no duplicates, a handful of spot-checks like dative fem. after
+  ein → `-en`, strong dat. masc. → `-em`, `euer` acc. masc. → `euren`) and one for the progress migration.
+  No UI tests.
 - `tsc --noEmit` and lint clean.
 - Run on Android emulator: each drill, wrong-answer explanation, stats after a few answers, Learn tables,
   theme light/dark, migration with seeded old keys.
