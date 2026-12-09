@@ -8,7 +8,7 @@ export const LIGHT_THEME: ColorVars = {
   '--color-primary-700': '#4D2EA3',
   '--color-primary-900': '#2E1A69', //
 
-  '--color-secondary-300': '#F5C8A7', // Soft peach
+  '--color-secondary-300': '#FBDCC6', // Soft peach
   '--color-secondary-500': '#E98E50',
   '--color-secondary-700': '#CC6C2D',
 
@@ -26,13 +26,14 @@ export const LIGHT_THEME: ColorVars = {
   '--color-text-inactive': '#666666',
   '--color-text-disabled': '#F5F5F5',
 
-  '--color-error-500': '#f25050',
+  '--color-error-500': '#C62828',
   '--color-error-300': '#f78888',
-  '--color-error-700': '#fab8b8',
+  '--color-error-700': '#8E1B1B',
 
   '--color-success-300': '#4FC9AE',
-  '--color-success-500': '#36b095',
-  '--color-success-700': '#247563',
+  '--color-success-500': '#1F7A66',
+  '--color-success-700': '#155A4B',
+  '--color-success-text': '#1F7A66', // green text on background-primary
 
   '--color-shadow-500': '#cccccc',
 } as const;
@@ -63,16 +64,17 @@ export const DARK_THEME = {
 
   '--color-text-primary': '#f2f2f2',
   '--color-text-active': '#EAEAEA',
-  '--color-text-inactive': '#888888',
+  '--color-text-inactive': '#9A9A9A',
   '--color-text-disabled': '#555555',
 
-  '--color-error-300': '#7a0606',
-  '--color-error-500': '#F75555',
-  '--color-error-700': '#f98585',
+  '--color-error-300': '#f98585',
+  '--color-error-500': '#C23434',
+  '--color-error-700': '#7F1D1D',
 
-  '--color-success-300': '#184e42',
-  '--color-success-500': '#247563',
-  '--color-success-700': '#36b095',
+  '--color-success-300': '#5FD3B8',
+  '--color-success-500': '#1B6E5C',
+  '--color-success-700': '#134A3E',
+  '--color-success-text': '#5FD3B8', // green text on background-primary
 
   '--color-shadow-500': '#111111',
 } as const;

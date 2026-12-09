@@ -1,7 +1,13 @@
 import { buildOptions, capitalize, pick, randomCase, randomGender } from './shared';
 import { CaseOption, GenderOption, Question, Rng } from './types';
 
-export type PersonalPronoun = { nom: string; acc: string; dat: string; gloss: string; note?: string };
+export type PersonalPronoun = {
+  nom: string;
+  acc: string;
+  dat: string;
+  gloss: string;
+  note?: string;
+};
 
 /** Genitive (meiner, deiner…) is left out on purpose: it's practically unused today. */
 export const PERSONAL: PersonalPronoun[] = [
@@ -15,11 +21,41 @@ export const PERSONAL: PersonalPronoun[] = [
     gloss: 'she',
     note: 'Like die, the accusative stays sie; the dative is ihr.',
   },
-  { nom: 'es', acc: 'es', dat: 'ihm', gloss: 'it', note: 'Like das: the accusative stays es; the dative ihm is the same as for er.' },
-  { nom: 'wir', acc: 'uns', dat: 'uns', gloss: 'we', note: 'Accusative and dative are the same: uns.' },
-  { nom: 'ihr', acc: 'euch', dat: 'euch', gloss: 'you, plural', note: 'Accusative and dative are the same: euch.' },
-  { nom: 'sie', acc: 'sie', dat: 'ihnen', gloss: 'they', note: 'Works like the plural article: die → die → den.' },
-  { nom: 'Sie', acc: 'Sie', dat: 'Ihnen', gloss: 'you, formal', note: 'Formal Sie works exactly like "they", just capitalized.' },
+  {
+    nom: 'es',
+    acc: 'es',
+    dat: 'ihm',
+    gloss: 'it',
+    note: 'Like das: the accusative stays es; the dative ihm is the same as for er.',
+  },
+  {
+    nom: 'wir',
+    acc: 'uns',
+    dat: 'uns',
+    gloss: 'we',
+    note: 'Accusative and dative are the same: uns.',
+  },
+  {
+    nom: 'ihr',
+    acc: 'euch',
+    dat: 'euch',
+    gloss: 'you, plural',
+    note: 'Accusative and dative are the same: euch.',
+  },
+  {
+    nom: 'sie',
+    acc: 'sie',
+    dat: 'ihnen',
+    gloss: 'they',
+    note: 'Works like the plural article: die → die → den.',
+  },
+  {
+    nom: 'Sie',
+    acc: 'Sie',
+    dat: 'Ihnen',
+    gloss: 'you, formal',
+    note: 'Formal Sie works exactly like "they", just capitalized.',
+  },
 ];
 
 const PERSONAL_FORMS = [...new Set(PERSONAL.flatMap((p) => [p.nom, p.acc, p.dat]))];
@@ -49,8 +85,10 @@ export const possessiveForm = (p: PossessiveStem, c: CaseOption, g: GenderOption
   return ending ? p.stem + ending : p.base;
 };
 
-const allPossessiveForms = (p: PossessiveStem) =>
-  [p.base, ...['e', 'en', 'em', 'er', 'es'].map((e) => p.stem + e)];
+const allPossessiveForms = (p: PossessiveStem) => [
+  p.base,
+  ...['e', 'en', 'em', 'er', 'es'].map((e) => p.stem + e),
+];
 
 export type PronounCase = Extract<CaseOption, 'accusative' | 'dative'>;
 
@@ -61,7 +99,9 @@ export const possessiveExplanation = (p: PossessiveStem, c: CaseOption, g: Gende
   const ending = EIN_ENDINGS[c][g];
   const einWord = `${g === 'plural' ? 'k' : ''}ein${ending}`;
   const euerNote =
-    p.base === 'euer' && ending ? ' euer drops its second e when it gets an ending: eure, euren…' : '';
+    p.base === 'euer' && ending
+      ? ' euer drops its second e when it gets an ending: eure, euren…'
+      : '';
   return `Possessives take the same endings as ein / kein: ${c} ${g} → ${einWord}, so ${p.base} → ${possessiveForm(p, c, g)}.${euerNote}`;
 };
 

@@ -20,7 +20,7 @@ const BottomSheet = ({ shouldShow, isCorrect, text }: BottomSheetProps) => {
     <>
       {shouldShow ? (
         <Animated.View
-          className={`${isCorrect ? 'bg-success-300' : 'bg-error-300'} w-full absolute bottom-0 px-5 py-3`}
+          className={`${isCorrect ? 'bg-success-500' : 'bg-error-500'} w-full absolute bottom-0 px-5 py-3`}
           style={{ height }}
         >
           {isCorrect ? (

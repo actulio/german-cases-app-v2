@@ -49,7 +49,6 @@ const Profile = () => {
             onPress={() => router.push('/profile/theme')}
           />
         </View>
-
       </ScrollView>
     </SafeAreaView>
   );

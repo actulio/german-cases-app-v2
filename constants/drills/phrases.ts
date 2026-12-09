@@ -72,7 +72,11 @@ const FRAMES: Record<CaseOption, (plural: boolean) => [string, string]> = {
 /** Dative plural adds -n unless the plural already ends in -n or -s (Kindern, Frauen, Autos). */
 export const dativePlural = (plural: string) => (/[ns]$/.test(plural) ? plural : `${plural}n`);
 
-const nounForm = (noun: { word: string; gen: string; plural?: string }, c: CaseOption, plural: boolean) => {
+const nounForm = (
+  noun: { word: string; gen: string; plural?: string },
+  c: CaseOption,
+  plural: boolean,
+) => {
   if (plural) return c === 'dative' ? dativePlural(noun.plural!) : noun.plural!;
   return c === 'genitive' ? noun.gen : noun.word;
 };

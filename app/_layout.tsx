@@ -1,6 +1,7 @@
 import { useHydrated } from '@/hooks/useHydrated';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import usePracticeStore from '@/store/practice';
+import useSettingsStore from '@/store/settings';
 import { useFonts } from 'expo-font';
 import { Slot, SplashScreen } from 'expo-router';
 import { useEffect } from 'react';
@@ -18,7 +19,7 @@ export default function RootLayout() {
     'Rubik-SemiBold': require('../assets/fonts/Rubik-SemiBold.ttf'),
     'Rubik-Light': require('../assets/fonts/Rubik-Light.ttf'),
   });
-  const hydrated = useHydrated([usePracticeStore]);
+  const hydrated = useHydrated([usePracticeStore, useSettingsStore]);
   const ready = fontsLoaded && hydrated;
 
   useEffect(() => {

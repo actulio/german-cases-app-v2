@@ -2,7 +2,8 @@ import { CASES, GENDERS, Rng } from './types';
 
 export const MAX_OPTIONS = 6;
 
-export const pick = <T>(items: readonly T[], rng: Rng): T => items[Math.floor(rng() * items.length)];
+export const pick = <T>(items: readonly T[], rng: Rng): T =>
+  items[Math.floor(rng() * items.length)];
 
 export const shuffle = <T>(items: readonly T[], rng: Rng): T[] => {
   const out = [...items];

@@ -33,7 +33,7 @@ export const PracticeListItem = ({ item, onPress }: PracticeListItemProps) => {
 
       <View className="flex-1 gap-1">
         <Text className="text-xl font-rubik-bold mb-1 text-text-active">{item.title}</Text>
-        <Text className="text-md font-rubik-medium text-secondary-500 mb-2">
+        <Text className="text-md font-rubik-medium text-secondary-300 mb-2">
           {item.description}
         </Text>
         <View className="h-1 text-sm bg-text-inactive opacity-90">

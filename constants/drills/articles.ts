@@ -78,7 +78,9 @@ export const generateArticleQuestion = (rng: Rng): Question => {
   const g = randomGender(rng);
   const answer = ARTICLE_TABLES[type][c][g];
   const options =
-    type === 'definite' ? shuffle(DEFINITE_FORMS, rng) : buildOptions(answer, INDEFINITE_FORMS, rng);
+    type === 'definite'
+      ? shuffle(DEFINITE_FORMS, rng)
+      : buildOptions(answer, INDEFINITE_FORMS, rng);
   const variant = VARIANT_LABEL[type];
 
   return {
