@@ -13,7 +13,7 @@ export type PersonalPronoun = {
 export const PERSONAL: PersonalPronoun[] = [
   { nom: 'ich', acc: 'mich', dat: 'mir', gloss: 'I' },
   { nom: 'du', acc: 'dich', dat: 'dir', gloss: 'you, informal' },
-  { nom: 'er', acc: 'ihn', dat: 'ihm', gloss: 'he', note: 'Same pattern as der → den → dem.' },
+  { nom: 'er', acc: 'ihn', dat: 'ihm', gloss: 'he', note: 'Same pattern as der -> den -> dem.' },
   {
     nom: 'sie',
     acc: 'sie',
@@ -47,7 +47,7 @@ export const PERSONAL: PersonalPronoun[] = [
     acc: 'sie',
     dat: 'ihnen',
     gloss: 'they',
-    note: 'Works like the plural article: die → die → den.',
+    note: 'Works like the plural article: die -> die -> den.',
   },
   {
     nom: 'Sie',
@@ -93,7 +93,7 @@ const allPossessiveForms = (p: PossessiveStem) => [
 export type PronounCase = Extract<CaseOption, 'accusative' | 'dative'>;
 
 export const personalExplanation = (p: PersonalPronoun, c: PronounCase) =>
-  `${p.nom} (${p.gloss}) in the ${c} → ${c === 'accusative' ? p.acc : p.dat}. Full pattern: ${p.nom} → ${p.acc} → ${p.dat}.${p.note ? ` ${p.note}` : ''}`;
+  `${p.nom} (${p.gloss}) in the ${c}: ${c === 'accusative' ? p.acc : p.dat}. Full pattern: ${p.nom} -> ${p.acc} -> ${p.dat}.${p.note ? ` ${p.note}` : ''}`;
 
 export const possessiveExplanation = (p: PossessiveStem, c: CaseOption, g: GenderOption) => {
   const ending = EIN_ENDINGS[c][g];
@@ -102,7 +102,7 @@ export const possessiveExplanation = (p: PossessiveStem, c: CaseOption, g: Gende
     p.base === 'euer' && ending
       ? ' euer drops its second e when it gets an ending: eure, euren…'
       : '';
-  return `Possessives take the same endings as ein / kein: ${c} ${g} → ${einWord}, so ${p.base} → ${possessiveForm(p, c, g)}.${euerNote}`;
+  return `Possessives take the same endings as ein / kein: ${c} ${g} -> ${einWord}, so ${p.base} -> ${possessiveForm(p, c, g)}.${euerNote}`;
 };
 
 const generatePersonal = (rng: Rng): Question => {
