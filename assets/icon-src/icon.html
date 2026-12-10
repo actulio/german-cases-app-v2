@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+  App icon source. Rendered to PNG with headless Chrome by assets/icon-src/render.sh.
+  ?mode=full  square icon with background (icon.png)
+  ?mode=fg    Android adaptive foreground: glyph only, transparent, inside the safe zone
+  ?mode=mono  Android 13+ themed icon: white glyph only, transparent
+-->
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: 'Rubik';
+    font-weight: 800;
+    src: url('../fonts/Rubik-ExtraBold.ttf');
+  }
+  html, body { margin: 0; width: 1024px; height: 1024px; background: transparent; overflow: hidden; }
+  .tile {
+    position: relative; width: 1024px; height: 1024px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .full .tile { background: radial-gradient(circle at 30% 20%, #7C55E6 0%, #6A40D6 45%, #4D2EA3 100%); }
+  .glyph { position: relative; width: 600px; height: 600px; transform-origin: center; }
+  .fg .glyph, .mono .glyph { transform: scale(0.92); }
+  .letter {
+    position: absolute; left: 0; right: 0; bottom: -42px; text-align: center;
+    font-family: 'Rubik'; font-weight: 800; font-size: 640px; line-height: 1; color: #fff;
+  }
+  .dot {
+    position: absolute; top: 40px; width: 104px; height: 104px; border-radius: 50%;
+    background: #F4A26A;
+  }
+  .dot.l { left: 168px; }
+  .dot.r { right: 168px; }
+  .mono .dot { background: #fff; }
+</style>
+</head>
+<body>
+  <div class="tile">
+    <div class="glyph">
+      <div class="dot l"></div>
+      <div class="dot r"></div>
+      <div class="letter">a</div>
+    </div>
+  </div>
+  <script>
+    document.body.className = new URLSearchParams(location.search).get('mode') || 'full';
+  </script>
+</body>
+</html>

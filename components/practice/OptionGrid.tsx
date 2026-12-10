@@ -41,14 +41,14 @@ const Option = ({ value, index, state, disabled, onPress }: OptionProps) => {
   return (
     <Animated.View
       entering={FadeIn.delay(index * 30).duration(200)}
-      layout={LinearTransition.springify().damping(18)}
+      layout={LinearTransition.springify().damping(18).stiffness(100).mass(1)}
       style={pressStyle}
     >
       <Pressable
         disabled={disabled}
         onPress={() => onPress(value)}
         onPressIn={() => (scale.value = withTiming(0.92, { duration: 80 }))}
-        onPressOut={() => (scale.value = withSpring(1, { damping: 12 }))}
+        onPressOut={() => (scale.value = withSpring(1, { damping: 12, stiffness: 100, mass: 1 }))}
         accessibilityRole="button"
         accessibilityLabel={value}
         accessibilityState={{ selected: state === 'selected', disabled }}

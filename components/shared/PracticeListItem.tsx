@@ -35,7 +35,9 @@ export const PracticeListItem = ({ item, index, onPress }: PracticeListItemProps
     <Animated.View
       entering={FadeInDown.delay(80 + index * 70)
         .springify()
-        .damping(18)}
+        .damping(18)
+        .stiffness(100)
+        .mass(1)}
     >
       <Animated.View style={pressStyle}>
         <Pressable
@@ -43,7 +45,7 @@ export const PracticeListItem = ({ item, index, onPress }: PracticeListItemProps
           style={{ backgroundColor: item.color }}
           onPress={() => onPress(item)}
           onPressIn={() => (scale.value = withTiming(0.97, { duration: 90 }))}
-          onPressOut={() => (scale.value = withSpring(1, { damping: 14 }))}
+          onPressOut={() => (scale.value = withSpring(1, { damping: 14, stiffness: 100, mass: 1 }))}
           accessibilityRole="button"
           accessibilityLabel={`${item.title}. ${item.description}. Streak ${progress.current} of best ${progress.max}`}
         >

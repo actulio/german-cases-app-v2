@@ -46,7 +46,7 @@ export const ARTICLE_RULES: Record<ArticleType, Record<CaseOption, string>> = {
   definite: {
     nominative: 'The nominative is the dictionary form: der, die, das, plural die.',
     accusative:
-      'In the accusative only the masculine changes (der → den). Feminine, neuter and plural stay the same.',
+      'In the accusative only the masculine changes (der -> den). Feminine, neuter and plural stay the same.',
     dative:
       'Dative: dem for masculine and neuter, der for feminine, den for plural (and the plural noun adds -n: den Kindern).',
     genitive:
@@ -65,7 +65,7 @@ export const ARTICLE_RULES: Record<ArticleType, Record<CaseOption, string>> = {
 };
 
 export const articleExplanation = (type: ArticleType, c: CaseOption, g: GenderOption) =>
-  `${capitalize(c)} ${g} → ${ARTICLE_TABLES[type][c][g]}. ${ARTICLE_RULES[type][c]}`;
+  `${capitalize(c)} ${g}: ${ARTICLE_TABLES[type][c][g]}. ${ARTICLE_RULES[type][c]}`;
 
 export const VARIANT_LABEL: Record<ArticleType, string> = {
   definite: 'der-word',

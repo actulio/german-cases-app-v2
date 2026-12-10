@@ -142,8 +142,8 @@ const Practice = ({ drill }: { drill: DrillId }) => {
       >
         <Animated.View
           key={round.id}
-          layout={LinearTransition.springify().damping(20)}
-          entering={SlideInRight.springify().damping(20).stiffness(160)}
+          layout={LinearTransition.springify().damping(20).stiffness(100).mass(1)}
+          entering={SlideInRight.springify().damping(20).stiffness(160).mass(1)}
           exiting={SlideOutLeft.duration(180)}
         >
           <QuestionCard

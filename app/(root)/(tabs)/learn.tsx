@@ -54,7 +54,7 @@ const ADJECTIVE_SECTIONS: { v: AdjectiveVariant; title: string; note: string }[]
   {
     v: 'strong',
     title: 'No article',
-    note: 'The adjective takes the ending the der-word would have (dem → -em, der → -er). Exception: masculine and neuter genitive take -en (trotz guten Wetters).',
+    note: 'The adjective takes the ending the der-word would have (dem -> -em, der -> -er). Exception: masculine and neuter genitive take -en (trotz guten Wetters).',
   },
 ];
 

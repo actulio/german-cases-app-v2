@@ -61,12 +61,12 @@ const rule = (v: AdjectiveVariant, c: CaseOption, g: GenderOption): string => {
   }
 
   if (isMasculineOrNeuterGenitive(c, g))
-    return 'With no article the adjective normally copies the article ending (des → -es), but masculine and neuter genitive are the exception: -en, because the noun already shows the case with -(e)s (trotz guten Wetters).';
-  return `With no article the adjective carries the article's ending itself: ${DEFINITE[c][g]} → ${ending}.`;
+    return 'With no article the adjective normally copies the article ending (des -> -es), but masculine and neuter genitive are the exception: -en, because the noun already shows the case with -(e)s (trotz guten Wetters).';
+  return `With no article the adjective carries the article's ending itself: ${DEFINITE[c][g]} -> ${ending}.`;
 };
 
 export const adjectiveExplanation = (v: AdjectiveVariant, c: CaseOption, g: GenderOption) =>
-  `${capitalize(c)} ${g}, ${ADJ_VARIANT_LABEL[v]} → ${ADJ_ENDINGS[v][c][g]}. ${rule(v, c, g)}`;
+  `${capitalize(c)} ${g}, ${ADJ_VARIANT_LABEL[v]}: ${ADJ_ENDINGS[v][c][g]}. ${rule(v, c, g)}`;
 
 export const generateAdjectiveQuestion = (rng: Rng): Question => {
   const v = pick<AdjectiveVariant>(['weak', 'mixed', 'strong'], rng);
